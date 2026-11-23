@@ -21,8 +21,8 @@ void loop() {
   int ppm = map(analogRead(PIN_GAS), 0, 4095, 0, 1000);
 
   Serial.println(ppm);
-
-  if (ppm > 390)
+  delay(300);
+  if (ppm > 250)
   {
     digitalWrite(PIN_LED,HIGH);
   }else {digitalWrite(PIN_LED,LOW);}
