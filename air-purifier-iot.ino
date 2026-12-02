@@ -20,6 +20,10 @@ const int   MQTT_PORT   = 1883;
 #define PIN_BUZZER 27
 #define PIN_LED_MERAH 32
 #define PIN_LED_HIJAU 18
+#define PIN_LED_KUNING 28
+
+#define connectedWifi false
+
 
 // ===== Pengaturan =====
 #define RELAY_ACTIVE_LOW false
@@ -74,14 +78,13 @@ void cekSerial() {
   perintahKipas(msg, "serial");
 }
 
-void connectWiFi() {
+boolean connectWiFi() {
   Serial.print("Menyambung WiFi");
   WiFi.begin(WIFI_SSID, WIFI_PASS);
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(300);
-    Serial.print(".");
-  }
-  Serial.println(" tersambung!");
+  if (WiFi.status() != WL_CONNECTED){
+    Serial.println("Wifi Tidak Tersambung!");
+    return false
+  }else{ Serial.println("Wifi Tersambung"); return true; }
 }
 
 void connectMQTT() {
@@ -110,6 +113,7 @@ void setup() {
   pinMode(PIN_BUZZER, OUTPUT);
   pinMode(PIN_LED_MERAH, OUTPUT);
   pinMode(PIN_LED_HIJAU, OUTPUT);
+  pinMode(PIN_LED_KUNING, OUTPUT);
   pinMode(PIN_GAS, INPUT);
 
   setRelay(false);
@@ -117,7 +121,7 @@ void setup() {
   digitalWrite(PIN_LED_MERAH, LOW);
   digitalWrite(PIN_LED_HIJAU, HIGH);
 
-  connectWiFi();
+  connectedWifi = connectWiFi();
   client.setServer(MQTT_SERVER, MQTT_PORT);
   client.setCallback(onMessage);
 
@@ -125,6 +129,10 @@ void setup() {
 }
 
 void loop() {
+  if(!connectedWifi) {
+    connectedWifi = connectedWifi();
+  }
+  connectedWifi ? digitalWrite(PIN_LED_KUNING, HIGH) : digitalWrite(PIN_LED_KUNING, LOW)  
   connectMQTT();
   client.loop();   // wajib dipanggil terus agar pesan masuk terbaca
   cekSerial();
