@@ -166,7 +166,7 @@ void loop() {
   // LED & buzzer
   digitalWrite(PIN_LED_MERAH, statusBahaya);
   digitalWrite(PIN_LED_HIJAU, !statusBahaya);
-  if (statusBahaya) tone(PIN_BUZZER, 1000, 150);
+  if (statusBahaya) tone(PIN_BUZZER, 2000, 1500);
   else noTone(PIN_BUZZER);
 
   // Kirim data ke dashboard (JSON)
