@@ -22,7 +22,7 @@ const int   MQTT_PORT   = 1883;
 #define PIN_LED_HIJAU 18
 #define PIN_LED_KUNING 28
 
-#define connectedWifi false
+boolean connectedWifi = false;
 
 
 // ===== Pengaturan =====
@@ -83,7 +83,7 @@ boolean connectWiFi() {
   WiFi.begin(WIFI_SSID, WIFI_PASS);
   if (WiFi.status() != WL_CONNECTED){
     Serial.println("Wifi Tidak Tersambung!");
-    return false
+    return false;
   }else{ Serial.println("Wifi Tersambung"); return true; }
 }
 
@@ -130,9 +130,9 @@ void setup() {
 
 void loop() {
   if(!connectedWifi) {
-    connectedWifi = connectedWifi();
+    connectedWifi = connectWiFi();
   }
-  connectedWifi ? digitalWrite(PIN_LED_KUNING, HIGH) : digitalWrite(PIN_LED_KUNING, LOW)  
+  connectedWifi ? digitalWrite(PIN_LED_KUNING, HIGH) : digitalWrite(PIN_LED_KUNING, LOW);  
   connectMQTT();
   client.loop();   // wajib dipanggil terus agar pesan masuk terbaca
   cekSerial();
